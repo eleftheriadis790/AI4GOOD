@@ -193,14 +193,6 @@ const pages = [
   ...creativeSections.map((page) => ({ id: page.id, label: page.title, group: 'creative' })),
 ]
 
-function ArrowIcon() {
-  return (
-    <svg viewBox="0 0 20 20" aria-hidden="true">
-      <path d="M4 10h11M11 5l5 5-5 5" />
-    </svg>
-  )
-}
-
 function Orbit({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`orbit ${compact ? 'orbit-compact' : ''}`} aria-hidden="true">
@@ -258,12 +250,93 @@ function DetailPage({
   page,
   index,
   setRef,
+  educationProgress = 0,
+  environmentCentered = false,
+  povertyVisible = false,
+  aidVisible = false,
 }: {
   page: ContentPage
   index: number
   setRef: (index: number, node: HTMLElement | null) => void
+  educationProgress?: number
+  environmentCentered?: boolean
+  povertyVisible?: boolean
+  aidVisible?: boolean
 }) {
+  const isGoodPage = page.id.startsWith('good-')
+  const goodKind = page.id.replace('good-', '')
   const hasIdeaGrid = page.id === 'creative-intro'
+
+  if (goodKind === 'education') {
+    return (
+      <section id={page.id} ref={(node) => setRef(index, node)} className="education-scroll">
+        <div className="education-sticky">
+          <div className="section-inner education-inner">
+            <div className="education-timeline">
+              <div className="education-line" aria-hidden="true">
+                <span style={{ height: `${educationProgress * 100}%` }} />
+              </div>
+              {page.points.map((point, pointIndex) => (
+                <article key={point.title} className={educationProgress >= pointIndex * 0.21 + 0.06 ? 'revealed' : ''}>
+                  <i />
+                  <div><h4>{point.title}</h4><p>{point.text}</p></div>
+                </article>
+              ))}
+            </div>
+            <div className="good-topic-copy education-copy">
+              <h2>{page.title}</h2>
+              <h3>{page.accent}</h3>
+              <p>{page.lead}</p>
+            </div>
+            <div className="good-topic-footer education-footer">
+              <blockquote>{page.highlight}</blockquote>
+              <span>{page.source}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  if (isGoodPage) {
+    const isHealth = goodKind === 'health'
+    const layoutClass = isHealth
+      ? ''
+      : goodKind === 'environment'
+        ? 'centered-good-topic'
+        : `good-layout-${goodKind}`
+    return (
+      <section
+        id={page.id}
+        ref={(node) => setRef(index, node)}
+        className={`story-section good-topic good-topic-${goodKind} ${layoutClass} ${goodKind === 'environment' && environmentCentered ? 'cards-centered' : ''} ${goodKind === 'poverty' && povertyVisible ? 'poverty-visible' : ''} ${goodKind === 'aid' && aidVisible ? 'aid-visible' : ''}`}
+      >
+        {['environment', 'aid', 'poverty'].includes(goodKind) && (
+          <span className="section-progress-trigger" aria-hidden="true" />
+        )}
+        <div className={`section-inner good-topic-inner ${goodKind === 'environment' ? 'centered-good-inner' : ''}`}>
+          <div className="good-topic-copy">
+            <h2>{page.title}</h2>
+            <h3>{page.accent}</h3>
+            <p>{page.lead}</p>
+          </div>
+          <div className="good-point-flow">
+            {page.points.map((point) => (
+              <article key={point.title}>
+                <i />
+                <div><h4>{point.title}</h4><p>{point.text}</p></div>
+              </article>
+            ))}
+          </div>
+          <div className="good-topic-footer">
+            <blockquote>{page.highlight}</blockquote>
+            <span>{page.source}</span>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section id={page.id} ref={(node) => setRef(index, node)} className={`story-section detail-page ${hasIdeaGrid ? 'creative-intro-page' : ''}`}>
       {hasIdeaGrid && <div className="detail-art"><IdeaGrid /></div>}
@@ -292,6 +365,10 @@ function DetailPage({
 export default function App() {
   const [activePage, setActivePage] = useState(0)
   const [responseProgress, setResponseProgress] = useState(0)
+  const [educationProgress, setEducationProgress] = useState(0)
+  const [environmentCentered, setEnvironmentCentered] = useState(false)
+  const [povertyVisible, setPovertyVisible] = useState(false)
+  const [aidVisible, setAidVisible] = useState(false)
   const sections = useRef<(HTMLElement | null)[]>([])
 
   useEffect(() => {
@@ -309,6 +386,42 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    const aidTrigger = document.querySelector('#good-aid .section-progress-trigger')
+    if (!aidTrigger) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setAidVisible(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '0px 0px -95% 0px', threshold: 0 },
+    )
+
+    observer.observe(aidTrigger)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const povertyTrigger = document.querySelector('#good-poverty .section-progress-trigger')
+    if (!povertyTrigger) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setPovertyVisible(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '0px 0px -95% 0px', threshold: 0 },
+    )
+
+    observer.observe(povertyTrigger)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
     const update = () => {
       const section = document.getElementById('trust-response')
       if (section) {
@@ -316,12 +429,37 @@ export default function App() {
         const passed = window.scrollY - section.offsetTop
         setResponseProgress(Math.max(0, Math.min(1, passed / Math.max(1, available))))
       }
+      const education = document.getElementById('good-education')
+      if (education) {
+        const available = education.offsetHeight - window.innerHeight
+        const passed = window.scrollY - education.offsetTop
+        setEducationProgress(Math.max(0, Math.min(1, passed / Math.max(1, available))))
+      }
+
     }
     update()
     window.addEventListener('scroll', update, { passive: true })
     return () => {
       window.removeEventListener('scroll', update)
     }
+  }, [])
+
+  useEffect(() => {
+    const environmentTrigger = document.querySelector('#good-environment .section-progress-trigger')
+    if (!environmentTrigger) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setEnvironmentCentered(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '0px 0px -95% 0px', threshold: 0 },
+    )
+
+    observer.observe(environmentTrigger)
+    return () => observer.disconnect()
   }, [])
 
   const setSectionRef = (index: number, node: HTMLElement | null) => {
@@ -342,7 +480,7 @@ export default function App() {
       <nav className="topbar expanded-nav" aria-label="Κύρια πλοήγηση παρουσίασης">
         <button className="brand" onClick={() => goTo('trust-intro')} aria-label="Επιστροφή στην αρχή">
           <img className="partner-logo" src="/assets/6ff9b.svg" alt="AHHH logo" />
-          <span>AI &amp; ETHICS</span>
+          <span>AI 4 GOOD</span>
         </button>
         <div className="tabs" role="tablist" aria-label="Θεματικές ενότητες">
           {navigation.map((item) => (
@@ -387,7 +525,7 @@ export default function App() {
               ['Παραπληροφόρηση & ΜΜΕ', 'Public narrative', 'Υπερβολές και καταστροφικά σενάρια ενισχύουν τον μύθο μιας αυτόνομης, «κακής» τεχνολογίας.'],
               ['Το «μαύρο κουτί»', 'Understanding gap', 'Όταν δεν γνωρίζουμε πώς προκύπτει μια απόφαση, δυσκολευόμαστε να την αξιολογήσουμε και να την εμπιστευτούμε.'],
             ].map(([title, term, text]) => (
-              <article key={title} className="cause-panel"><span>{term}</span><h3>{title}</h3><p>{text}</p><ArrowIcon /></article>
+              <article key={title} className="cause-panel"><span>{term}</span><h3>{title}</h3><p>{text}</p></article>
             ))}
           </div>
           <div className="source-note wide-source">Dietvorst, Simmons &amp; Massey · Journal of Experimental Psychology · 2015</div>
@@ -442,7 +580,16 @@ export default function App() {
       </section>
 
       {goodSections.map((page, index) => (
-        <DetailPage key={page.id} page={page} index={index + 5} setRef={setSectionRef} />
+        <DetailPage
+          key={page.id}
+          page={page}
+          index={index + 5}
+          setRef={setSectionRef}
+          educationProgress={educationProgress}
+          environmentCentered={environmentCentered}
+          povertyVisible={povertyVisible}
+          aidVisible={aidVisible}
+        />
       ))}
       {creativeSections.map((page, index) => (
         <DetailPage key={page.id} page={page} index={index + 5 + goodSections.length} setRef={setSectionRef} />
