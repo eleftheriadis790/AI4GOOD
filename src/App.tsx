@@ -251,17 +251,13 @@ function DetailPage({
   index,
   setRef,
   educationProgress = 0,
-  environmentCentered = false,
-  povertyVisible = false,
-  aidVisible = false,
+  povertyProgress = 0,
 }: {
   page: ContentPage
   index: number
   setRef: (index: number, node: HTMLElement | null) => void
   educationProgress?: number
-  environmentCentered?: boolean
-  povertyVisible?: boolean
-  aidVisible?: boolean
+  povertyProgress?: number
 }) {
   const isGoodPage = page.id.startsWith('good-')
   const goodKind = page.id.replace('good-', '')
@@ -298,6 +294,37 @@ function DetailPage({
     )
   }
 
+  if (goodKind === 'poverty') {
+    return (
+      <section id={page.id} ref={(node) => setRef(index, node)} className="poverty-scroll good-topic good-layout-poverty">
+        <div className="poverty-sticky">
+          <div className="section-inner good-topic-inner poverty-inner">
+            <div className="good-point-flow poverty-timeline">
+              <div className="poverty-progress-line" aria-hidden="true">
+                <span style={{ height: `${povertyProgress * 100}%` }} />
+              </div>
+              {page.points.map((point, pointIndex) => (
+                <article key={point.title} className={povertyProgress >= pointIndex * 0.21 + 0.07 ? 'revealed' : ''}>
+                  <i />
+                  <div><h4>{point.title}</h4><p>{point.text}</p></div>
+                </article>
+              ))}
+            </div>
+            <div className="good-topic-copy">
+              <h2>{page.title}</h2>
+              <h3>{page.accent}</h3>
+              <p>{page.lead}</p>
+            </div>
+            <div className="good-topic-footer poverty-footer">
+              <blockquote>{page.highlight}</blockquote>
+              <span>{page.source}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   if (isGoodPage) {
     const isHealth = goodKind === 'health'
     const layoutClass = isHealth
@@ -309,11 +336,8 @@ function DetailPage({
       <section
         id={page.id}
         ref={(node) => setRef(index, node)}
-        className={`story-section good-topic good-topic-${goodKind} ${layoutClass} ${goodKind === 'environment' && environmentCentered ? 'cards-centered' : ''} ${goodKind === 'poverty' && povertyVisible ? 'poverty-visible' : ''} ${goodKind === 'aid' && aidVisible ? 'aid-visible' : ''}`}
+        className={`story-section good-topic good-topic-${goodKind} ${layoutClass}`}
       >
-        {['environment', 'aid', 'poverty'].includes(goodKind) && (
-          <span className="section-progress-trigger" aria-hidden="true" />
-        )}
         <div className={`section-inner good-topic-inner ${goodKind === 'environment' ? 'centered-good-inner' : ''}`}>
           <div className="good-topic-copy">
             <h2>{page.title}</h2>
@@ -366,9 +390,7 @@ export default function App() {
   const [activePage, setActivePage] = useState(0)
   const [responseProgress, setResponseProgress] = useState(0)
   const [educationProgress, setEducationProgress] = useState(0)
-  const [environmentCentered, setEnvironmentCentered] = useState(false)
-  const [povertyVisible, setPovertyVisible] = useState(false)
-  const [aidVisible, setAidVisible] = useState(false)
+  const [povertyProgress, setPovertyProgress] = useState(0)
   const sections = useRef<(HTMLElement | null)[]>([])
 
   useEffect(() => {
@@ -386,42 +408,6 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    const aidTrigger = document.querySelector('#good-aid .section-progress-trigger')
-    if (!aidTrigger) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setAidVisible(true)
-          observer.disconnect()
-        }
-      },
-      { rootMargin: '0px 0px -95% 0px', threshold: 0 },
-    )
-
-    observer.observe(aidTrigger)
-    return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    const povertyTrigger = document.querySelector('#good-poverty .section-progress-trigger')
-    if (!povertyTrigger) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setPovertyVisible(true)
-          observer.disconnect()
-        }
-      },
-      { rootMargin: '0px 0px -95% 0px', threshold: 0 },
-    )
-
-    observer.observe(povertyTrigger)
-    return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
     const update = () => {
       const section = document.getElementById('trust-response')
       if (section) {
@@ -435,6 +421,12 @@ export default function App() {
         const passed = window.scrollY - education.offsetTop
         setEducationProgress(Math.max(0, Math.min(1, passed / Math.max(1, available))))
       }
+      const poverty = document.getElementById('good-poverty')
+      if (poverty) {
+        const available = poverty.offsetHeight - window.innerHeight
+        const passed = window.scrollY - poverty.offsetTop
+        setPovertyProgress(Math.max(0, Math.min(1, passed / Math.max(1, available))))
+      }
 
     }
     update()
@@ -442,24 +434,6 @@ export default function App() {
     return () => {
       window.removeEventListener('scroll', update)
     }
-  }, [])
-
-  useEffect(() => {
-    const environmentTrigger = document.querySelector('#good-environment .section-progress-trigger')
-    if (!environmentTrigger) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setEnvironmentCentered(true)
-          observer.disconnect()
-        }
-      },
-      { rootMargin: '0px 0px -95% 0px', threshold: 0 },
-    )
-
-    observer.observe(environmentTrigger)
-    return () => observer.disconnect()
   }, [])
 
   const setSectionRef = (index: number, node: HTMLElement | null) => {
@@ -586,9 +560,7 @@ export default function App() {
           index={index + 5}
           setRef={setSectionRef}
           educationProgress={educationProgress}
-          environmentCentered={environmentCentered}
-          povertyVisible={povertyVisible}
-          aidVisible={aidVisible}
+          povertyProgress={povertyProgress}
         />
       ))}
       {creativeSections.map((page, index) => (
