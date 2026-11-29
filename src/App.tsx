@@ -566,6 +566,65 @@ export default function App() {
       {creativeSections.map((page, index) => (
         <DetailPage key={page.id} page={page} index={index + 5 + goodSections.length} setRef={setSectionRef} />
       ))}
+
+      <footer className="university-footer">
+        <div className="university-footer-inner">
+          <div className="footer-heading">
+            <div className="footer-institution">
+              <img src="/assets/6ff9b.svg" alt="" />
+              <span>Δημοκρίτειο Πανεπιστήμιο Θράκης</span>
+            </div>
+            <div>
+              <span className="footer-eyebrow">Πανεπιστημιακή εργασία</span>
+              <h2>Εργασία εξαμήνου<br /><em>Ψηφιακές δεξιότητες</em></h2>
+            </div>
+          </div>
+
+          <div className="contributors" aria-label="Συντελεστές εργασίας">
+            {[
+              {
+                role: 'Συντονιστής',
+                name: 'Ιωάννης Μίρογλου',
+                email: 'ioanmiro@cs.duth.gr',
+                aem: '260098',
+              },
+              {
+                role: 'Μέλος ομάδας',
+                name: 'Μιχάλης Δενεκές',
+                email: 'athadene@cs.duth.gr',
+                aem: '260223',
+              },
+              {
+                role: 'Μέλος ομάδας',
+                name: 'Γιάννης Ελευθεριάδης',
+                email: 'ioanelef3@cs.duth.gr',
+                aem: '206154',
+              },
+              {
+                role: 'Μέλος ομάδας',
+                name: 'Βαγγέλης Ντάφος',
+                email: 'evanntaf3@cs.duth.gr',
+                aem: '250089',
+              },
+            ].map((contributor) => (
+              <article key={contributor.aem} className="contributor">
+                <span className="contributor-role">{contributor.role}</span>
+                <h3>{contributor.name}</h3>
+                <a href={`mailto:${contributor.email}`}>{contributor.email}</a>
+                <div className="contributor-aem">
+                  <span>ΑΕΜ</span>
+                  <strong>{contributor.aem}</strong>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="footer-signoff">
+            <span>AI 4 GOOD</span>
+            <span>ΔΠΘ · 2025</span>
+          </div>
+        </div>
+      </footer>
     </main>
   )
 }
