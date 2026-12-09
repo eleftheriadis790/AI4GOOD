@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Showcases creative, page-specific designs for educational topics, helping educators and learners explore engaging ideas through unified visual layouts.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
