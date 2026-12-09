@@ -378,6 +378,170 @@ function IdeaGrid() {
   );
 }
 
+function HealthFigure({ kind }: { kind: "microscope" | "care" }) {
+  const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
+    const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
+    event.currentTarget.style.setProperty("--health-x", `${x * 8}px`);
+    event.currentTarget.style.setProperty("--health-y", `${y * 6}px`);
+  };
+
+  const resetPointer = (event: React.PointerEvent<HTMLElement>) => {
+    event.currentTarget.style.setProperty("--health-x", "0px");
+    event.currentTarget.style.setProperty("--health-y", "0px");
+  };
+
+  return (
+    <figure
+      className={`health-figure health-figure-${kind}`}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetPointer}
+      aria-label={
+        kind === "microscope"
+          ? "Ισομετρικό μικροσκόπιο που εστιάζει σε διαγνωστικό δείγμα"
+          : "Δίκτυο συνεχούς φροντίδας που συνδέει ασθενή, wearable και κλινική παρακολούθηση"
+      }
+    >
+      <svg viewBox="0 0 420 280" aria-hidden="true">
+        {kind === "microscope" ? (
+          <>
+            <g className="health-plane health-plane-back">
+              <path d="m55 221 151-78 156 37-153 79Z" />
+              <path d="m91 219 116-60 120 28-119 62Z" />
+              <path d="m137 159 82-43 78 19-82 43Z" />
+              <path d="m158 151 61-31 57 13-61 32Z" />
+              <path d="M107 216c-22-84 20-143 91-157" />
+              <path d="M131 219c-18-68 11-116 68-131" />
+            </g>
+            <g className="health-plane health-plane-front">
+              <path d="m185 58 52-27 39 9-52 27Z" />
+              <path d="m224 67 52-27-2 25-51 27Z" />
+              <path d="m223 92 43 10-47 64-40-10Z" />
+              <path d="m219 166 23 6-13 18-23-5Z" />
+              <path d="m187 137 31 7-14 8-31-7Z" />
+              <path d="m199 201 22-11 23 5-22 12Z" />
+              <path d="m210 195 1-26" />
+              <ellipse cx="211" cy="169" rx="17" ry="8" />
+            </g>
+          </>
+        ) : (
+          <>
+            <g className="health-plane health-plane-back">
+              <path d="M66 190 205 118l151 36-143 74Z" />
+              <path d="M111 188 205 140l103 24-97 50Z" />
+              <path d="M111 188c34-18 54-28 94-48M211 214c38-20 61-32 97-50" />
+              <path d="M121 145c45-41 104-57 166-31M145 215c52 28 112 26 164-4" />
+            </g>
+            <g className="health-plane health-plane-front">
+              <ellipse cx="109" cy="188" rx="39" ry="19" />
+              <ellipse cx="109" cy="188" rx="24" ry="11" />
+              <path d="M96 188h9l6-9 8 18 7-9h9" />
+              <ellipse cx="205" cy="139" rx="45" ry="22" />
+              <circle cx="205" cy="130" r="8" />
+              <path d="M187 151c7-17 29-17 36 0" />
+              <ellipse cx="309" cy="164" rx="40" ry="19" />
+              <path d="m286 164 23-12 24 6-24 12Z" />
+              <path d="m309 170 1 17M298 191h24" />
+              <path d="M148 171c17-8 24-16 39-23M245 146c18 4 27 8 38 12" />
+            </g>
+          </>
+        )}
+      </svg>
+    </figure>
+  );
+}
+
+function CodeLaptop() {
+  const codeLines = [
+    "M156 133h76",
+    "M156 151h128",
+    "M174 169h91",
+    "M174 187h139",
+    "M156 205h104",
+    "M174 223h68",
+  ];
+
+  return (
+    <figure
+      className="code-laptop"
+      aria-label="Ισομετρικό laptop που αιωρείται ενώ γραμμές κώδικα γράφονται και ανανεώνονται στην οθόνη"
+    >
+      <svg className="code-laptop-svg" viewBox="0 0 520 420" aria-hidden="true">
+        <g className="laptop-shadow">
+          <ellipse cx="275" cy="352" rx="154" ry="28" />
+          <ellipse cx="275" cy="352" rx="108" ry="17" />
+        </g>
+        <g className="laptop-shell">
+          <path d="m102 70 293 35-1 190-292-35Z" />
+          <path d="m126 98 244 29-1 140-243-29Z" />
+          <path d="m102 260 292 35 66 58-306-37Z" />
+          <path d="m154 316 306 37-47 25-309-38Z" />
+          <path d="m196 302 112 13 22 19-116-14Z" />
+          <path d="m124 281 261 31M148 298l263 32" />
+        </g>
+        <g className="code-screen">
+          {codeLines.map((path, index) => (
+            <path
+              key={path}
+              className="code-line"
+              d={path}
+              style={{ "--code-line": index } as React.CSSProperties}
+            />
+          ))}
+          <path className="code-cursor" d="M252 223h12" />
+        </g>
+      </svg>
+    </figure>
+  );
+}
+
+function AidSatelliteFigure() {
+  return (
+    <figure
+      className="aid-satellite-figure"
+      aria-label="Δορυφόρος σαρώνει ισομετρικό ανάγλυφο και εντοπίζει διαδοχικά περιοχές ανάγκης"
+    >
+      <svg viewBox="0 0 520 320" aria-hidden="true">
+        <g className="aid-terrain">
+          <path d="m58 231 190-98 215 51-194 101Z" />
+          <path d="m102 230 148-76 168 39-151 79Z" />
+          <path d="m153 225 99-51 113 27-102 53Z" />
+          <path d="M86 247c73-20 107 18 172-8 68-27 104 4 170-18" />
+          <path d="M126 260c58-19 91 8 137-11 52-21 85-3 128-16" />
+        </g>
+        <g className="aid-satellite">
+          <path d="m205 62 52-27 48 12-53 27Z" />
+          <path d="m205 62 47 12 53-27-1 38-52 27-47-12Z" />
+          <path d="m187 68-92-22-34 18 93 22Z" />
+          <path d="m322 101 92 22 35-18-93-22Z" />
+          <path d="m95 46-1 37M124 53l-1 37M153 60l-1 36" />
+          <path d="m356 83-1 37M385 90l-1 37M414 97l-1 36" />
+          <path d="m252 112 1 31M241 149h24" />
+        </g>
+        <g className="aid-scan">
+          <path d="m244 143-74 94 151 35 68-97Z" />
+          <path className="aid-scan-line" d="m190 211 151 36" />
+        </g>
+        <g className="aid-targets">
+          <g className="aid-target aid-target-one">
+            <ellipse cx="183" cy="229" rx="22" ry="11" />
+            <ellipse cx="183" cy="229" rx="9" ry="4" />
+          </g>
+          <g className="aid-target aid-target-two">
+            <ellipse cx="276" cy="241" rx="22" ry="11" />
+            <ellipse cx="276" cy="241" rx="9" ry="4" />
+          </g>
+          <g className="aid-target aid-target-three">
+            <ellipse cx="350" cy="215" rx="22" ry="11" />
+            <ellipse cx="350" cy="215" rx="9" ry="4" />
+          </g>
+        </g>
+      </svg>
+    </figure>
+  );
+}
+
 const landscapeNames: Record<string, string> = {
   "creative-review": "Αρχείο υπό διαμόρφωση",
   "creative-method": "Διαδρομή της έρευνας",
@@ -537,12 +701,12 @@ function CreativeLandscape({ page }: { page: ContentPage }) {
   );
 }
 
-function Heading({ title, lead }: { title: React.ReactNode; lead: string }) {
+function Heading({ title, lead }: { title: React.ReactNode; lead?: string }) {
   return (
     <header className="section-heading heading-clean">
       <div className="section-kicker section-placeholder" aria-hidden="true" />
       <h2>{title}</h2>
-      <p className="section-lead">{lead}</p>
+      {lead && <p className="section-lead">{lead}</p>}
     </header>
   );
 }
@@ -564,6 +728,7 @@ function DetailPage({
   const goodKind = page.id.replace("good-", "");
   const hasIdeaGrid = page.id === "creative-intro";
   const hasCreativeLandscape = page.id.startsWith("creative-") && page.points.length === 3;
+  const hidesTitleLead = page.id === "creative-review" || page.id === "creative-results";
 
   if (goodKind === "education") {
     return (
@@ -589,7 +754,6 @@ function DetailPage({
             </div>
             <div className="good-topic-copy education-copy">
               <h2>{page.title}</h2>
-              <h3>{page.accent}</h3>
               <p>{page.lead}</p>
             </div>
             <div className="good-topic-footer education-footer">
@@ -629,7 +793,6 @@ function DetailPage({
             </div>
             <div className="good-topic-copy">
               <h2>{page.title}</h2>
-              <h3>{page.accent}</h3>
               <p>{page.lead}</p>
             </div>
             <div className="good-topic-footer poverty-footer">
@@ -641,13 +804,46 @@ function DetailPage({
     );
   }
 
+  if (goodKind === "health") {
+    return (
+      <section
+        id={page.id}
+        ref={(node) => setRef(index, node)}
+        className="story-section good-topic good-topic-health"
+      >
+        <div className="section-inner health-inner">
+          <header className="health-title">
+            <h2>{page.title}</h2>
+          </header>
+          <div className="health-microscope">
+            <HealthFigure kind="microscope" />
+          </div>
+          <div className="health-care">
+            <HealthFigure kind="care" />
+          </div>
+          <div className="health-content">
+            <p className="health-lead">{page.lead}</p>
+            <div className="health-points">
+              {page.points.map((point, pointIndex) => (
+                <article key={point.title}>
+                  <span>{String(pointIndex + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h4>{point.title}</h4>
+                    <p>{point.text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <span className="health-source">{page.source}</span>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   if (isGoodPage) {
-    const isHealth = goodKind === "health";
-    const layoutClass = isHealth
-      ? ""
-      : goodKind === "environment"
-        ? "centered-good-topic"
-        : `good-layout-${goodKind}`;
+    const layoutClass =
+      goodKind === "environment" ? "centered-good-topic" : `good-layout-${goodKind}`;
     return (
       <section
         id={page.id}
@@ -659,13 +855,13 @@ function DetailPage({
         >
           <div className="good-topic-copy">
             <h2>{page.title}</h2>
-            <h3>{page.accent}</h3>
             <p>{page.lead}</p>
           </div>
+          {goodKind === "aid" && <AidSatelliteFigure />}
           <div className="good-point-flow">
-            {page.points.map((point) => (
+            {page.points.map((point, pointIndex) => (
               <article key={point.title}>
-                <i />
+                <i>{goodKind === "transport" ? String(pointIndex + 1).padStart(2, "0") : null}</i>
                 <div>
                   <h4>{point.title}</h4>
                   <p>{point.text}</p>
@@ -693,16 +889,7 @@ function DetailPage({
         </div>
       )}
       <div className="section-inner">
-        <Heading
-          title={
-            <>
-              {page.title}
-              <br />
-              <em>{page.accent}</em>
-            </>
-          }
-          lead={page.lead}
-        />
+        <Heading title={page.title} lead={hidesTitleLead ? undefined : page.lead} />
         {hasCreativeLandscape ? (
           <CreativeLandscape page={page} />
         ) : (
@@ -990,20 +1177,19 @@ export default function App() {
         className="story-section trust-page conclusion-page"
       >
         <div className="section-inner conclusion-inner">
-          <div className="section-placeholder conclusion-placeholder" aria-hidden="true" />
-          <h2>
-            Κάθε τεχνολογική αλλαγή
-            <br />
-            συναντά πρώτα <em>αντίσταση.</em>
-          </h2>
-          <p>
-            Η προκατάληψη απέναντι στην ΤΝ είναι ανθρώπινη και αναμενόμενη. Δεν ξεπερνιέται
-            αγνοώντας τον φόβο, αλλά μετατρέποντάς τον σε κατανόηση, συμμετοχή και έλεγχο.
-          </p>
-          <blockquote>
-            <span>Η ουσιαστική μετάβαση</span>από την καχυποψία στη συνειδητή συνεργασία ανθρώπου
-            και μηχανής.
-          </blockquote>
+          <div className="conclusion-copy">
+            <div className="section-placeholder conclusion-placeholder" aria-hidden="true" />
+            <h2>
+              Κάθε τεχνολογική αλλαγή
+              <br />
+              συναντά πρώτα <em>αντίσταση.</em>
+            </h2>
+            <p>
+              Η προκατάληψη απέναντι στην ΤΝ είναι ανθρώπινη και αναμενόμενη. Δεν ξεπερνιέται
+              αγνοώντας τον φόβο, αλλά μετατρέποντάς τον σε κατανόηση, συμμετοχή και έλεγχο.
+            </p>
+          </div>
+          <CodeLaptop />
         </div>
       </section>
 
@@ -1065,7 +1251,6 @@ export default function App() {
               <span>Δημοκρίτειο Πανεπιστήμιο Θράκης</span>
             </div>
             <div>
-              <span className="footer-eyebrow">Πανεπιστημιακή εργασία</span>
               <h2>
                 Εργασία εξαμήνου
                 <br />
@@ -1077,34 +1262,42 @@ export default function App() {
           <div className="contributors" aria-label="Συντελεστές εργασίας">
             {[
               {
-                role: "Συντονιστής",
                 name: "Ιωάννης Μίρογλου",
                 email: "ioanmiro@cs.duth.gr",
                 aem: "260098",
               },
               {
-                role: "Μέλος ομάδας",
                 name: "Μιχάλης Δενεκές",
                 email: "athadene@cs.duth.gr",
                 aem: "260223",
+                report: "/assets/md-report.pdf",
+                reportName: "MD-report.pdf",
               },
               {
-                role: "Μέλος ομάδας",
                 name: "Γιάννης Ελευθεριάδης",
                 email: "ioanelef3@cs.duth.gr",
                 aem: "206154",
+                report: "/assets/ge-report.pdf",
+                reportName: "GE-report.pdf",
               },
               {
-                role: "Μέλος ομάδας",
                 name: "Βαγγέλης Ντάφος",
                 email: "evanntaf3@cs.duth.gr",
                 aem: "250089",
               },
             ].map((contributor) => (
               <article key={contributor.aem} className="contributor">
-                <span className="contributor-role">{contributor.role}</span>
                 <h3>{contributor.name}</h3>
                 <a href={`mailto:${contributor.email}`}>{contributor.email}</a>
+                {contributor.report && (
+                  <a
+                    className="contributor-report"
+                    href={contributor.report}
+                    download={contributor.reportName}
+                  >
+                    Λήψη Report
+                  </a>
+                )}
                 <div className="contributor-aem">
                   <span>ΑΕΜ</span>
                   <strong>{contributor.aem}</strong>
@@ -1115,7 +1308,6 @@ export default function App() {
 
           <div className="footer-signoff">
             <span>AI 4 GOOD</span>
-            <span>ΔΠΘ · 2025</span>
           </div>
         </div>
       </footer>
