@@ -998,7 +998,7 @@ export default function App() {
           onClick={() => goTo("trust-intro")}
           aria-label="Επιστροφή στην αρχή"
         >
-          <img className="partner-logo" src="/assets/6ff9b.svg" alt="AHHH logo" />
+          <img className="partner-logo" src="/assets/6ff9b.svg" alt="AI 4 GOOD logo" />
           <span>AI 4 GOOD</span>
         </button>
         <div className="tabs" role="tablist" aria-label="Θεματικές ενότητες">
