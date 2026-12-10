@@ -3653,12 +3653,30 @@ footer span {
 #good-aid .good-point-flow {
   grid-template-columns: 1fr;
   justify-items: start;
+  border: 0;
 }
 
 #good-aid .good-point-flow article {
   width: 100%;
   min-height: 0;
-  padding: 18px 0;
+  padding: 14px 0;
+  border: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+#good-poverty .poverty-timeline {
+  padding-top: 32px;
+}
+
+#good-poverty .poverty-progress-line {
+  top: 32px;
+}
+
+#good-poverty .good-point-flow article:nth-child(n) {
+  width: 100%;
+  margin-left: 0;
 }
 
 #good-poverty .good-topic-copy h2 {
