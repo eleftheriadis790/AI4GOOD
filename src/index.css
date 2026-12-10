@@ -3732,6 +3732,10 @@ footer span {
     min-height: 520px;
   }
 
+  #creative-conclusion .creative-landscape {
+    min-height: 520px;
+  }
+
   #creative-review .landscape-drawing {
     height: 72%;
   }
@@ -3754,6 +3758,10 @@ footer span {
 
   #creative-discussion .landscape-drawing {
     height: 48%;
+  }
+
+  #creative-conclusion .landscape-drawing {
+    height: 60%;
   }
 
   #creative-method .landscape-notes li:nth-child(1) {
@@ -3791,6 +3799,38 @@ footer span {
     left: 50%;
     transform: translateX(-50%);
   }
+
+  #creative-conclusion .landscape-notes li:nth-child(2) {
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.footer-heading h2 {
+  font-family: var(--font-family-title);
+  font-weight: var(--font-weight-title);
+  letter-spacing: var(--letter-spacing-title);
+}
+
+.contributor h3 {
+  font-family: var(--font-family-subtitle);
+  font-weight: var(--font-weight-subtitle);
+  letter-spacing: var(--letter-spacing-subtitle);
+}
+
+.contributor > a,
+.contributor-aem strong {
+  font-family: var(--font-family-text);
+  font-weight: var(--font-weight-text);
+  letter-spacing: var(--letter-spacing-text);
+}
+
+.footer-institution,
+.contributor-aem span,
+.footer-signoff span {
+  font-family: var(--font-family-sources);
+  font-weight: var(--font-weight-sources);
 }
 
 .source-note,
