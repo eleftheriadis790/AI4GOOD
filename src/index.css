@@ -3537,9 +3537,9 @@ footer span {
 .conclusion-copy h2 em,
 .footer-heading h2 em {
   color: var(--paper);
-  font-family: var(--font-title);
+  font-family: var(--font-family-title);
   font-style: normal;
-  font-weight: 400;
+  font-weight: var(--font-weight-title);
 }
 
 /* Shared typography scale for presentation pages 01–07. */
