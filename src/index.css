@@ -3728,6 +3728,10 @@ footer span {
     min-height: 520px;
   }
 
+  #creative-discussion .creative-landscape {
+    min-height: 520px;
+  }
+
   #creative-review .landscape-drawing {
     height: 72%;
   }
@@ -3746,6 +3750,10 @@ footer span {
 
   #creative-results .landscape-drawing {
     height: 60%;
+  }
+
+  #creative-discussion .landscape-drawing {
+    height: 48%;
   }
 
   #creative-method .landscape-notes li:nth-child(1) {
@@ -3772,6 +3780,13 @@ footer span {
   }
 
   #creative-results .landscape-notes li:nth-child(3) {
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  #creative-discussion .landscape-notes li:nth-child(3) {
+    top: auto;
     bottom: -10px;
     left: 50%;
     transform: translateX(-50%);
