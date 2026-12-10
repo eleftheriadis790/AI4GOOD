@@ -3548,7 +3548,16 @@ footer span {
 #good-health .health-title h2,
 #good-education .education-copy h2,
 :is(#good-environment, #good-aid, #good-poverty, #good-transport) .good-topic-copy h2,
-#creative-intro .section-heading h2 {
+:is(
+    #creative-intro,
+    #creative-review,
+    #creative-method,
+    #creative-results,
+    #creative-discussion,
+    #creative-conclusion
+  )
+  .section-heading
+  h2 {
   font-family: var(--font-family-title);
   font-size: var(--font-size-title);
   font-weight: var(--font-weight-title);
@@ -3559,7 +3568,10 @@ footer span {
 :is(#trust-intro, #trust-causes, #trust-response, #good-intro) h3,
 :is(#good-health, #good-education) h4,
 :is(#good-environment, #good-aid, #good-poverty, #good-transport) .good-point-flow h4,
-#creative-intro .detail-grid h3 {
+#creative-intro .detail-grid h3,
+:is(#creative-review, #creative-method, #creative-results, #creative-discussion, #creative-conclusion)
+  .landscape-notes
+  h3 {
   font-family: var(--font-family-subtitle);
   font-size: var(--font-size-subtitle);
   font-weight: var(--font-weight-subtitle);
@@ -3580,8 +3592,11 @@ footer span {
 #good-education .education-footer span,
 :is(#good-environment, #good-aid, #good-poverty, #good-transport) .good-topic-copy > p,
 :is(#good-environment, #good-aid, #good-poverty, #good-transport) .good-point-flow p,
-#creative-intro .section-lead,
-#creative-intro .detail-grid p {
+:is(#creative-intro, #creative-method, #creative-discussion, #creative-conclusion) .section-lead,
+#creative-intro .detail-grid p,
+:is(#creative-review, #creative-method, #creative-results, #creative-discussion, #creative-conclusion)
+  .landscape-notes
+  p {
   font-family: var(--font-family-text);
   font-size: var(--font-size-text);
   font-weight: var(--font-weight-text);
@@ -3694,6 +3709,49 @@ footer span {
 
 #creative-intro .detail-grid h3::before {
   display: none;
+}
+
+@media (min-width: 721px) {
+  #creative-review .creative-landscape,
+  #creative-results .creative-landscape {
+    min-height: 360px;
+  }
+
+  #creative-review .landscape-notes li:nth-child(3) {
+    right: auto;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  :is(#creative-method, #creative-results) .landscape-drawing {
+    inset: 2% 24% 0;
+    width: 52%;
+  }
+
+  #creative-method .landscape-notes li:nth-child(1) {
+    top: 18px;
+    bottom: auto;
+    left: 0;
+  }
+
+  #creative-method .landscape-notes li:nth-child(2) {
+    top: auto;
+    bottom: 18px;
+    left: 0;
+  }
+
+  #creative-method .landscape-notes li:nth-child(3) {
+    top: 18px;
+    right: 0;
+    bottom: auto;
+  }
+
+  #creative-results .landscape-notes li:nth-child(3) {
+    bottom: -42px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
 }
 
 .source-note,
