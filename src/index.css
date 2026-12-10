@@ -3680,11 +3680,11 @@ footer span {
   margin-left: 0;
 }
 
-#good-poverty .good-topic-copy h2 {
+:is(#good-environment, #good-aid, #good-poverty) .good-topic-copy h2 {
   margin-bottom: 4px;
 }
 
-#good-poverty .good-topic-copy > p {
+:is(#good-environment, #good-aid, #good-poverty) .good-topic-copy > p {
   margin-top: 0;
 }
 
