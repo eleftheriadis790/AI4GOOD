@@ -3712,8 +3712,7 @@ footer span {
 }
 
 @media (min-width: 721px) {
-  #creative-review .creative-landscape,
-  #creative-results .creative-landscape {
+  #creative-review .creative-landscape {
     min-height: 360px;
   }
 
@@ -3723,6 +3722,10 @@ footer span {
 
   #creative-method .creative-landscape {
     min-height: 430px;
+  }
+
+  #creative-results .creative-landscape {
+    min-height: 520px;
   }
 
   #creative-review .landscape-drawing {
@@ -3739,6 +3742,10 @@ footer span {
   :is(#creative-method, #creative-results) .landscape-drawing {
     inset: 2% 24% 0;
     width: 52%;
+  }
+
+  #creative-results .landscape-drawing {
+    height: 60%;
   }
 
   #creative-method .landscape-notes li:nth-child(1) {
@@ -3765,7 +3772,7 @@ footer span {
   }
 
   #creative-results .landscape-notes li:nth-child(3) {
-    bottom: -42px;
+    bottom: -10px;
     left: 50%;
     transform: translateX(-50%);
   }
