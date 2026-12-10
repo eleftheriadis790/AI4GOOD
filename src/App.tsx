@@ -1255,6 +1255,8 @@ export default function App() {
                 name: "Ιωάννης Μίρογλου",
                 email: "ioanmiro@cs.duth.gr",
                 aem: "260098",
+                report: "/assets/im-report.pdf",
+                reportName: "IM-report.pdf",
               },
               {
                 name: "Μιχάλης Δενεκές",
