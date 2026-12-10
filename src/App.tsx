@@ -1056,7 +1056,6 @@ export default function App() {
             <Orbit />
             <div className="intro-statements">
               <article>
-                <span className="statement-label">Το άγνωστο</span>
                 <h3>Καχυποψία πριν από την κατανόηση.</h3>
                 <p>
                   Όταν ένα σύστημα μοιάζει αδιαφανές, η πρώτη ανθρώπινη αντίδραση είναι συχνά ο
@@ -1064,7 +1063,6 @@ export default function App() {
                 </p>
               </article>
               <article>
-                <span className="statement-label">Η συνέπεια</span>
                 <h3>Η δυσπιστία σταματά την ωφέλιμη χρήση.</h3>
                 <p>
                   Μια αρνητική στάση μπορεί να εμποδίσει εφαρμογές που θα υποστήριζαν την υγεία, την
@@ -1117,9 +1115,8 @@ export default function App() {
                 "Understanding gap",
                 "Όταν δεν γνωρίζουμε πώς προκύπτει μια απόφαση, δυσκολευόμαστε να την αξιολογήσουμε και να την εμπιστευτούμε.",
               ],
-            ].map(([title, term, text]) => (
+            ].map(([title, , text]) => (
               <article key={title} className="cause-panel">
-                <span>{term}</span>
                 <h3>{title}</h3>
                 <p>{text}</p>
               </article>
@@ -1158,7 +1155,6 @@ export default function App() {
                   className={responseProgress >= index * 0.2 + 0.08 ? "revealed" : ""}
                 >
                   <i />
-                  <span>{step.tag}</span>
                   <h3>{step.title}</h3>
                   <p>{step.text}</p>
                 </article>
@@ -1212,13 +1208,7 @@ export default function App() {
           <div className="good-intro-layout">
             <DataField />
             <div className="good-manifesto">
-              <p>Όχι τεχνολογία για την τεχνολογία.</p>
               <h3>Σχεδιάζουμε συστήματα που ενισχύουν τον άνθρωπο και δεν αφήνουν κανέναν πίσω.</h3>
-              <div>
-                <span>Ασφάλεια</span>
-                <span>Ιδιωτικότητα</span>
-                <span>Ισότιμη πρόσβαση</span>
-              </div>
             </div>
           </div>
         </div>
@@ -1265,6 +1255,8 @@ export default function App() {
                 name: "Ιωάννης Μίρογλου",
                 email: "ioanmiro@cs.duth.gr",
                 aem: "260098",
+                report: "/assets/im-report.pdf",
+                reportName: "IM-report.pdf",
               },
               {
                 name: "Μιχάλης Δενεκές",
