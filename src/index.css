@@ -16,6 +16,9 @@
   --health-text: rgba(246, 244, 241, 0.58);
   --font-body: "Source Serif 4", serif;
   --font-title: "IBM Plex Sans", sans-serif;
+  --font-size-title: 85px;
+  --font-size-subtitle: 65px;
+  --font-size-text: 30px;
   color: var(--paper);
   background: var(--gradient-start);
   font-family: var(--font-body);
@@ -3525,4 +3528,73 @@ footer span {
   font-family: var(--font-title);
   font-style: normal;
   font-weight: 400;
+}
+
+/* Shared typography scale for presentation pages 01–07. */
+:is(#trust-intro, #trust-causes, #trust-response, #good-intro) .section-heading h2,
+#trust-conclusion .conclusion-copy h2,
+#good-health .health-title h2,
+#good-education .education-copy h2 {
+  font-size: var(--font-size-title);
+  line-height: 0.92;
+}
+
+:is(#trust-intro, #trust-causes, #trust-response, #good-intro) h3,
+:is(#good-health, #good-education) h4 {
+  font-size: var(--font-size-subtitle);
+  line-height: 1;
+}
+
+:is(#trust-intro, #trust-causes, #trust-response, #good-intro) .section-lead,
+#trust-intro .intro-statements p,
+#trust-causes .cause-panel p,
+#trust-response .response-path p,
+#trust-conclusion .conclusion-copy > p,
+#good-health .health-lead,
+#good-health .health-points p,
+#good-health .health-source,
+#good-education .education-copy > p,
+#good-education .education-timeline p,
+#good-education .education-footer span {
+  font-size: var(--font-size-text);
+  line-height: 1.5;
+}
+
+#trust-intro .intro-statements h3,
+#trust-causes .cause-panel h3,
+#trust-response .response-path h3 {
+  margin-top: 0;
+}
+
+#good-health .health-content,
+#good-health .health-lead,
+#good-health .health-points h4,
+#good-health .health-points p,
+#good-health .health-points article > span,
+#good-health .health-source {
+  color: var(--paper);
+}
+
+#good-education .education-copy h2 {
+  margin-bottom: 5px;
+}
+
+#good-education .education-copy > p {
+  margin-top: 0;
+}
+
+@media (min-width: 420px) and (max-width: 720px) {
+  :root {
+    --font-size-title: 80px;
+    --font-size-subtitle: 60px;
+    --font-size-text: 24px;
+  }
+}
+
+@media (max-width: 419px) {
+  :root {
+    --font-size-title: 76px;
+    --font-size-subtitle: 55px;
+    --font-size-text: 20px;
+  }
 }
