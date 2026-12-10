@@ -17,8 +17,8 @@
   --font-body: "Source Serif 4", serif;
   --font-title: "IBM Plex Sans", sans-serif;
   --font-size-title: 85px;
-  --font-size-subtitle: 65px;
-  --font-size-text: 30px;
+  --font-size-subtitle: 34px;
+  --font-size-text: 26px;
   color: var(--paper);
   background: var(--gradient-start);
   font-family: var(--font-body);
