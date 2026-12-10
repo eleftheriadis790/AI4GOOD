@@ -17,8 +17,9 @@
   --font-body: "Source Serif 4", serif;
   --font-title: "IBM Plex Sans", sans-serif;
   --font-size-title: 85px;
-  --font-size-subtitle: 34px;
-  --font-size-text: 26px;
+  --font-size-subtitle: 30px;
+  --font-size-text: 21px;
+  --font-size-sources: 12px;
   color: var(--paper);
   background: var(--gradient-start);
   font-family: var(--font-body);
@@ -3575,6 +3576,31 @@ footer span {
   color: var(--paper);
 }
 
+#good-health .health-inner {
+  min-height: 0;
+  grid-template-rows: auto auto;
+  align-items: start;
+  gap: 24px 64px;
+}
+
+#good-health .health-title {
+  align-self: center;
+  padding-top: 0;
+}
+
+#good-health .health-microscope {
+  height: 190px;
+}
+
+#good-health .health-care {
+  height: 220px;
+}
+
+#good-health .health-content {
+  align-self: start;
+  padding-bottom: 0;
+}
+
 #good-education .education-copy h2 {
   margin-bottom: 5px;
 }
@@ -3583,18 +3609,32 @@ footer span {
   margin-top: 0;
 }
 
+#good-education .education-line {
+  top: 28px;
+  bottom: 28px;
+}
+
+.source-note,
+.detail-bottom span,
+.good-topic-footer span,
+.health-source {
+  font-size: var(--font-size-sources);
+}
+
 @media (min-width: 420px) and (max-width: 720px) {
   :root {
     --font-size-title: 80px;
-    --font-size-subtitle: 60px;
-    --font-size-text: 24px;
+    --font-size-subtitle: 30px;
+    --font-size-text: 21px;
+    --font-size-sources: 12px;
   }
 }
 
 @media (max-width: 419px) {
   :root {
     --font-size-title: 76px;
-    --font-size-subtitle: 55px;
-    --font-size-text: 20px;
+    --font-size-subtitle: 26px;
+    --font-size-text: 17px;
+    --font-size-sources: 10px;
   }
 }
