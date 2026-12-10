@@ -1,6 +1,6 @@
 /* hallmark: edit · existing system · editorial · signature: five learning landscapes */
 /* critique: replace repeated card rows with title-specific, pointer-responsive line compositions */
-@import url("https://fonts.googleapis.com/css2?family=Geologica:wght@700&family=IBM+Plex+Sans:wght@400&family=Source+Serif+4:wght@300;400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Commissioner:wght@200&family=Geologica:wght@700&family=IBM+Plex+Sans:wght@400&family=Source+Serif+4:wght@300;400&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -16,14 +16,17 @@
   --health-text: rgba(246, 244, 241, 0.58);
   --font-body: "Source Serif 4", serif;
   --font-title: "IBM Plex Sans", sans-serif;
-  --font-family-title: var(--font-title);
-  --font-weight-title: 400;
+  --font-family-title: "Geologica", sans-serif;
+  --font-weight-title: 700;
   --font-family-subtitle: "Geologica", sans-serif;
   --font-weight-subtitle: 700;
-  --font-family-text: var(--font-body);
-  --font-weight-text: 300;
+  --font-family-text: "Commissioner", sans-serif;
+  --font-weight-text: 200;
   --font-family-sources: var(--font-body);
   --font-weight-sources: 300;
+  --letter-spacing-title: 3px;
+  --letter-spacing-subtitle: 3px;
+  --letter-spacing-text: 2px;
   --font-size-title: 85px;
   --font-size-subtitle: 30px;
   --font-size-text: 21px;
@@ -3547,6 +3550,7 @@ footer span {
   font-family: var(--font-family-title);
   font-size: var(--font-size-title);
   font-weight: var(--font-weight-title);
+  letter-spacing: var(--letter-spacing-title);
   line-height: 0.92;
 }
 
@@ -3555,6 +3559,7 @@ footer span {
   font-family: var(--font-family-subtitle);
   font-size: var(--font-size-subtitle);
   font-weight: var(--font-weight-subtitle);
+  letter-spacing: var(--letter-spacing-subtitle);
   line-height: 1;
 }
 
@@ -3572,6 +3577,7 @@ footer span {
   font-family: var(--font-family-text);
   font-size: var(--font-size-text);
   font-weight: var(--font-weight-text);
+  letter-spacing: var(--letter-spacing-text);
   line-height: 1.5;
 }
 
