@@ -24,9 +24,9 @@
   --font-weight-text: 200;
   --font-family-sources: var(--font-body);
   --font-weight-sources: 300;
-  --letter-spacing-title: 3px;
-  --letter-spacing-subtitle: 3px;
-  --letter-spacing-text: 2px;
+  --letter-spacing-title: 1px;
+  --letter-spacing-subtitle: 1px;
+  --letter-spacing-text: 0;
   --font-size-title: 85px;
   --font-size-subtitle: 30px;
   --font-size-text: 21px;
