@@ -3717,9 +3717,17 @@ footer span {
     min-height: 360px;
   }
 
+  #creative-review .creative-landscape {
+    min-height: 430px;
+  }
+
+  #creative-review .landscape-drawing {
+    height: 72%;
+  }
+
   #creative-review .landscape-notes li:nth-child(3) {
     right: auto;
-    bottom: -24px;
+    bottom: -8px;
     left: 50%;
     transform: translateX(-50%);
   }
