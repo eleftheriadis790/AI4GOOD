@@ -3721,6 +3721,10 @@ footer span {
     min-height: 430px;
   }
 
+  #creative-method .creative-landscape {
+    min-height: 430px;
+  }
+
   #creative-review .landscape-drawing {
     height: 72%;
   }
@@ -3745,8 +3749,8 @@ footer span {
 
   #creative-method .landscape-notes li:nth-child(2) {
     top: auto;
-    bottom: 18px;
-    left: 0;
+    bottom: -8px;
+    left: 18%;
   }
 
   #creative-method .landscape-notes li:nth-child(3) {
