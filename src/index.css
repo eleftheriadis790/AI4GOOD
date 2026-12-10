@@ -3668,6 +3668,7 @@ footer span {
 
 #good-poverty .poverty-timeline {
   padding-top: 32px;
+  transform: translateY(24px);
 }
 
 #good-poverty .poverty-progress-line {
