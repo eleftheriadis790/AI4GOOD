@@ -998,7 +998,7 @@ export default function App() {
           onClick={() => goTo("trust-intro")}
           aria-label="Επιστροφή στην αρχή"
         >
-          <img className="partner-logo" src="/assets/6ff9b.svg" alt="AHHH logo" />
+          <img className="partner-logo" src="/assets/6ff9b.svg" alt="AI 4 GOOD logo" />
           <span>AI 4 GOOD</span>
         </button>
         <div className="tabs" role="tablist" aria-label="Θεματικές ενότητες">
@@ -1236,10 +1236,6 @@ export default function App() {
       <footer className="university-footer">
         <div className="university-footer-inner">
           <div className="footer-heading">
-            <div className="footer-institution">
-              <img src="/assets/6ff9b.svg" alt="" />
-              <span>Δημοκρίτειο Πανεπιστήμιο Θράκης</span>
-            </div>
             <div>
               <h2>
                 Εργασία εξαμήνου
@@ -1296,10 +1292,6 @@ export default function App() {
                 </div>
               </article>
             ))}
-          </div>
-
-          <div className="footer-signoff">
-            <span>AI 4 GOOD</span>
           </div>
         </div>
       </footer>
