@@ -829,8 +829,8 @@ footer span {
 .contributors {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  border: 0;
+  gap: 0;
+  border: 1px solid var(--paper);
 }
 
 .contributor {
@@ -839,10 +839,14 @@ footer span {
   padding: 26px 24px 24px;
   display: flex;
   flex-direction: column;
-  border: 3px solid var(--paper);
+  border: 0;
   transition:
     color 250ms ease,
     background 250ms ease;
+}
+
+.contributor + .contributor {
+  border-left: 1px solid var(--paper);
 }
 
 .contributor h3 {
@@ -3349,6 +3353,14 @@ footer span {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .contributor:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .contributor:nth-child(n + 3) {
+    border-top: 1px solid var(--paper);
+  }
+
 }
 
 @media (max-width: 720px) {
@@ -3435,6 +3447,14 @@ footer span {
 
   .contributor {
     min-height: 220px;
+  }
+
+  .contributor + .contributor {
+    border-left: 0;
+  }
+
+  .contributor:nth-child(n + 2) {
+    border-top: 1px solid var(--paper);
   }
 
 }
