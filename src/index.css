@@ -1,6 +1,6 @@
 /* hallmark: edit · existing system · editorial · signature: five learning landscapes */
 /* critique: replace repeated card rows with title-specific, pointer-responsive line compositions */
-@import url("https://fonts.googleapis.com/css2?family=Commissioner:wght@200&family=Geologica:wght@500..700&family=IBM+Plex+Sans:wght@400&family=Source+Serif+4:wght@300;400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Commissioner:wght@200&family=Geologica:wght@400..700&family=IBM+Plex+Sans:wght@400&family=Source+Serif+4:wght@300;400&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -25,7 +25,7 @@
   --font-family-sources: var(--font-body);
   --font-weight-sources: 300;
   --font-family-logo: "Geologica", sans-serif;
-  --font-weight-logo: 600;
+  --font-weight-logo: 400;
   --font-size-logo: 15px;
   --letter-spacing-logo: 0.5px;
   --font-family-nav-section: "Commissioner", sans-serif;
