@@ -28,10 +28,10 @@
   --font-weight-logo: 600;
   --font-size-logo: 15px;
   --letter-spacing-logo: 0.5px;
-  --font-family-nav-section: var(--font-body);
-  --font-weight-nav-section: 400;
-  --font-size-nav-section: 15px;
-  --letter-spacing-nav-section: normal;
+  --font-family-nav-section: "Commissioner", sans-serif;
+  --font-weight-nav-section: 200;
+  --font-size-nav-section: 17px;
+  --letter-spacing-nav-section: 0;
   --letter-spacing-title: 0;
   --letter-spacing-subtitle: 1px;
   --letter-spacing-text: 0;
