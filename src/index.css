@@ -829,7 +829,7 @@ footer span {
 .contributors {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border: 3px solid #ffd400;
+  border: 3px solid var(--paper);
 }
 
 .contributor {
@@ -845,7 +845,7 @@ footer span {
 }
 
 .contributor + .contributor {
-  border-left: 3px solid #ffd400;
+  border-left: 3px solid var(--paper);
 }
 
 .contributor h3 {
@@ -3357,7 +3357,7 @@ footer span {
   }
 
   .contributor:nth-child(n + 3) {
-    border-top: 3px solid #ffd400;
+    border-top: 3px solid var(--paper);
   }
 }
 
@@ -3452,7 +3452,7 @@ footer span {
   }
 
   .contributor:nth-child(n + 2) {
-    border-top: 3px solid #ffd400;
+    border-top: 3px solid var(--paper);
   }
 }
 
