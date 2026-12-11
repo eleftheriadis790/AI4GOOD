@@ -19,7 +19,7 @@
   --font-family-title: "Geologica", sans-serif;
   --font-weight-title: 500;
   --font-family-subtitle: "Geologica", sans-serif;
-  --font-weight-subtitle: 650;
+  --font-weight-subtitle: 580;
   --font-family-text: "Commissioner", sans-serif;
   --font-weight-text: 200;
   --font-family-sources: var(--font-body);
@@ -3374,7 +3374,6 @@ footer span {
   .contributor:nth-child(n + 3) {
     border-top: 1px solid var(--paper);
   }
-
 }
 
 @media (max-width: 720px) {
@@ -3470,7 +3469,6 @@ footer span {
   .contributor:nth-child(n + 2) {
     border-top: 1px solid var(--paper);
   }
-
 }
 
 @media (max-width: 420px) {
@@ -3744,6 +3742,17 @@ footer span {
 
 :is(#good-environment, #good-aid, #good-poverty) .good-topic-copy > p {
   margin-top: 0;
+}
+
+#good-poverty .good-topic-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#good-poverty .good-topic-copy h2,
+#good-poverty .good-topic-copy > p {
+  margin: 0;
 }
 
 #creative-intro .detail-grid h3 {
