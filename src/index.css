@@ -24,6 +24,14 @@
   --font-weight-text: 200;
   --font-family-sources: var(--font-body);
   --font-weight-sources: 300;
+  --font-family-logo: var(--font-body);
+  --font-weight-logo: 300;
+  --font-size-logo: 12px;
+  --letter-spacing-logo: 0.08em;
+  --font-family-nav-section: var(--font-body);
+  --font-weight-nav-section: 400;
+  --font-size-nav-section: 15px;
+  --letter-spacing-nav-section: normal;
   --letter-spacing-title: 0;
   --letter-spacing-subtitle: 1px;
   --letter-spacing-text: 0;
@@ -160,8 +168,11 @@ main {
   border: 0;
   padding: 0;
   background: none;
-  font: 300 12px/1 var(--font-body);
-  letter-spacing: 0.08em;
+  font-family: var(--font-family-logo);
+  font-size: var(--font-size-logo);
+  font-weight: var(--font-weight-logo);
+  line-height: 1;
+  letter-spacing: var(--letter-spacing-logo);
   cursor: pointer;
 }
 
@@ -185,7 +196,11 @@ main {
   padding: 0 12px;
   background: none;
   color: var(--muted);
-  font: 400 15px/1 var(--font-body);
+  font-family: var(--font-family-nav-section);
+  font-size: var(--font-size-nav-section);
+  font-weight: var(--font-weight-nav-section);
+  line-height: 1;
+  letter-spacing: var(--letter-spacing-nav-section);
   cursor: pointer;
   transition: color 250ms ease;
 }
@@ -2782,6 +2797,10 @@ footer span {
 }
 
 @media (max-width: 720px) {
+  :root {
+    --font-size-nav-section: 9px;
+  }
+
   .topbar {
     height: 72px;
   }
@@ -2808,12 +2827,7 @@ footer span {
 
   .expanded-nav .tab {
     max-width: 92px;
-    font-size: 9px;
     line-height: 1.25;
-  }
-
-  .tab {
-    font-size: 11px;
   }
 
   .tab span {
