@@ -17,17 +17,17 @@
   --font-body: "Source Serif 4", serif;
   --font-title: "IBM Plex Sans", sans-serif;
   --font-family-title: "Geologica", sans-serif;
-  --font-weight-title: 700;
+  --font-weight-title: 500;
   --font-family-subtitle: "Geologica", sans-serif;
-  --font-weight-subtitle: 700;
+  --font-weight-subtitle: 650;
   --font-family-text: "Commissioner", sans-serif;
   --font-weight-text: 200;
   --font-family-sources: var(--font-body);
   --font-weight-sources: 300;
-  --letter-spacing-title: 1px;
+  --letter-spacing-title: 0;
   --letter-spacing-subtitle: 1px;
   --letter-spacing-text: 0;
-  --font-size-title: 85px;
+  --font-size-title: 78px;
   --font-size-subtitle: 30px;
   --font-size-text: 21px;
   --font-size-sources: 12px;
@@ -791,10 +791,7 @@ footer span {
 }
 
 .footer-heading {
-  display: grid;
-  grid-template-columns: 190px 1fr;
-  gap: 34px;
-  align-items: start;
+  display: block;
   margin-bottom: 70px;
 }
 
@@ -832,8 +829,7 @@ footer span {
 .contributors {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
+  border: 0;
 }
 
 .contributor {
@@ -842,8 +838,7 @@ footer span {
   padding: 26px 24px 24px;
   display: flex;
   flex-direction: column;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border: 0;
   transition:
     color 250ms ease,
     background 250ms ease;
@@ -884,7 +879,7 @@ footer span {
   justify-content: space-between;
   margin-top: auto;
   padding-top: 20px;
-  border-top: 1px solid var(--line);
+  border: 0;
 }
 
 .contributor-aem span {
@@ -3569,7 +3564,13 @@ footer span {
 :is(#good-health, #good-education) h4,
 :is(#good-environment, #good-aid, #good-poverty, #good-transport) .good-point-flow h4,
 #creative-intro .detail-grid h3,
-:is(#creative-review, #creative-method, #creative-results, #creative-discussion, #creative-conclusion)
+:is(
+    #creative-review,
+    #creative-method,
+    #creative-results,
+    #creative-discussion,
+    #creative-conclusion
+  )
   .landscape-notes
   h3 {
   font-family: var(--font-family-subtitle);
@@ -3594,7 +3595,13 @@ footer span {
 :is(#good-environment, #good-aid, #good-poverty, #good-transport) .good-point-flow p,
 :is(#creative-intro, #creative-method, #creative-discussion, #creative-conclusion) .section-lead,
 #creative-intro .detail-grid p,
-:is(#creative-review, #creative-method, #creative-results, #creative-discussion, #creative-conclusion)
+:is(
+    #creative-review,
+    #creative-method,
+    #creative-results,
+    #creative-discussion,
+    #creative-conclusion
+  )
   .landscape-notes
   p {
   font-family: var(--font-family-text);
@@ -3846,8 +3853,8 @@ footer span {
 
 @media (min-width: 420px) and (max-width: 720px) {
   :root {
-    --font-size-title: 80px;
-    --font-size-subtitle: 30px;
+    --font-size-title: 50px;
+    --font-size-subtitle: 23px;
     --font-size-text: 21px;
     --font-size-sources: 12px;
   }
@@ -3855,8 +3862,8 @@ footer span {
 
 @media (max-width: 419px) {
   :root {
-    --font-size-title: 76px;
-    --font-size-subtitle: 26px;
+    --font-size-title: 35px;
+    --font-size-subtitle: 20px;
     --font-size-text: 17px;
     --font-size-sources: 10px;
   }
