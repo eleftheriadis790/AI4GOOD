@@ -24,12 +24,12 @@
   --font-weight-text: 200;
   --font-family-sources: var(--font-body);
   --font-weight-sources: 300;
-  --font-family-logo: "Commissioner", sans-serif;
-  --font-weight-logo: 400;
+  --font-family-logo: "Geologica", sans-serif;
+  --font-weight-logo: 600;
   --font-size-logo: 15px;
   --letter-spacing-logo: 0.5px;
   --font-family-nav-section: "Commissioner", sans-serif;
-  --font-weight-nav-section: 200;
+  --font-weight-nav-section: 400;
   --font-size-nav-section: 17px;
   --letter-spacing-nav-section: 0;
   --letter-spacing-title: 0;
