@@ -665,7 +665,13 @@ function LandscapeDrawing({ id }: { id: string }) {
   );
 }
 
-function CreativeLandscape({ page }: { page: ContentPage }) {
+function CreativeLandscape({
+  page,
+  showMobileLead,
+}: {
+  page: ContentPage;
+  showMobileLead: boolean;
+}) {
   const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
     const bounds = event.currentTarget.getBoundingClientRect();
     const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
@@ -689,6 +695,7 @@ function CreativeLandscape({ page }: { page: ContentPage }) {
       <svg className="landscape-drawing" viewBox="0 0 900 300" aria-hidden="true">
         <LandscapeDrawing id={page.id} />
       </svg>
+      {showMobileLead && <p className="landscape-mobile-lead">{page.lead}</p>}
       <ol className="landscape-notes">
         {page.points.map((point) => (
           <li key={point.title}>
@@ -891,7 +898,7 @@ function DetailPage({
       <div className="section-inner">
         <Heading title={page.title} lead={hidesTitleLead ? undefined : page.lead} />
         {hasCreativeLandscape ? (
-          <CreativeLandscape page={page} />
+          <CreativeLandscape page={page} showMobileLead={!hidesTitleLead} />
         ) : (
           <div className={`detail-grid detail-grid-${page.points.length}`}>
             {page.points.map((point) => (
@@ -1272,6 +1279,8 @@ export default function App() {
                 name: "Βαγγέλης Ντάφος",
                 email: "evanntaf3@cs.duth.gr",
                 aem: "250089",
+                report: "/assets/vd-report.pdf",
+                reportName: "VD_report.pdf",
               },
             ].map((contributor) => (
               <article key={contributor.aem} className="contributor">
