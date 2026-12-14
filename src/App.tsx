@@ -1272,6 +1272,8 @@ export default function App() {
                 name: "Βαγγέλης Ντάφος",
                 email: "evanntaf3@cs.duth.gr",
                 aem: "250089",
+                report: "/assets/vd-report.pdf",
+                reportName: "VD_report.pdf",
               },
             ].map((contributor) => (
               <article key={contributor.aem} className="contributor">
