@@ -25,8 +25,8 @@
   --font-family-sources: var(--font-body);
   --font-weight-sources: 300;
   --font-family-logo: "Geologica", sans-serif;
-  --font-weight-logo: 800;
-  --font-size-logo: 18px;
+  --font-weight-logo: 500;
+  --font-size-logo: 20px;
   --letter-spacing-logo: 0.5px;
   --font-family-nav-section: "Commissioner", sans-serif;
   --font-weight-nav-section: 400;
@@ -1495,6 +1495,10 @@ footer span {
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.15;
+}
+
+.landscape-mobile-lead {
+  display: none;
 }
 
 .landscape-plane {
@@ -3027,27 +3031,106 @@ footer span {
     padding: 22px;
   }
 
-  .creative-landscape {
-    min-height: 540px;
+  :is(
+      #creative-review,
+      #creative-method,
+      #creative-results,
+      #creative-discussion,
+      #creative-conclusion
+    )
+    .section-heading {
+    margin-bottom: 0;
   }
 
-  .landscape-drawing {
-    inset: 14% -20% 14% -8%;
-    width: 128%;
-    height: 72%;
-    opacity: 0.66;
+  :is(
+      #creative-review,
+      #creative-method,
+      #creative-results,
+      #creative-discussion,
+      #creative-conclusion
+    )
+    .section-heading
+    h2 {
+    margin: 0;
+    text-align: left;
   }
 
-  .creative-discussion .landscape-drawing {
-    inset: 14% -20% 14% -8%;
-    width: 128%;
+  :is(
+      #creative-review,
+      #creative-method,
+      #creative-results,
+      #creative-discussion,
+      #creative-conclusion
+    )
+    .section-heading
+    .section-lead {
+    display: none;
   }
 
-  .landscape-notes {
+  :is(
+      #creative-review,
+      #creative-method,
+      #creative-results,
+      #creative-discussion,
+      #creative-conclusion
+    )
+    .creative-landscape {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+  }
+
+  :is(
+      #creative-review,
+      #creative-method,
+      #creative-results,
+      #creative-discussion,
+      #creative-conclusion
+    )
+    .landscape-drawing {
     position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(150px, 48vw, 210px);
+    margin: 24px 0 28px;
+    opacity: 0.78;
+    transform: none;
+  }
+
+  :is(
+      #creative-review,
+      #creative-method,
+      #creative-results,
+      #creative-discussion,
+      #creative-conclusion
+    )
+    .landscape-mobile-lead {
+    display: block;
+    max-width: none;
+    margin: 0 0 28px;
+    color: var(--paper);
+    font-family: var(--font-family-text);
+    font-size: var(--font-size-text);
+    font-weight: var(--font-weight-text);
+    letter-spacing: var(--letter-spacing-text);
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  :is(
+      #creative-review,
+      #creative-method,
+      #creative-results,
+      #creative-discussion,
+      #creative-conclusion
+    )
+    .landscape-notes {
+    position: relative;
+    inset: auto;
     display: grid;
-    gap: 22px;
-    padding: 22px 0 40px;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
   }
 
   .landscape-notes li,
@@ -3058,12 +3141,24 @@ footer span {
   .creative-conclusion .landscape-notes li:nth-child(n) {
     position: relative;
     inset: auto;
-    width: min(310px, 86%);
-    min-height: 82px;
+    width: 100%;
+    min-height: 0;
+    margin-left: 0;
+    text-align: left;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transform: none;
   }
 
-  .landscape-notes li:nth-child(even) {
-    margin-left: auto;
+  :is(
+      #creative-review,
+      #creative-method,
+      #creative-results,
+      #creative-discussion,
+      #creative-conclusion
+    )
+    .detail-bottom {
+    padding-top: 36px;
   }
 
   .detail-grid h3 {
@@ -3243,9 +3338,9 @@ footer span {
     grid-template-columns: 1fr;
     gap: 0;
     padding-top: 0;
-    padding-left: 26px;
+    padding-left: 0;
     border-top: 0;
-    border-left: 1px solid var(--paper);
+    border-left: 0;
   }
 
   .good-layout-transport .good-point-flow::before {
@@ -3258,8 +3353,7 @@ footer span {
   }
 
   .good-layout-transport .good-point-flow article > i {
-    top: 19px;
-    left: -31px;
+    display: none;
   }
 
   .good-layout-transport .good-topic-footer {
